@@ -47,7 +47,7 @@ def open_steam():
 
 
 root = tk.Tk()#Creating the root window
-root.title("App Launcher")
+root.title("App Launcher")#IM NOT COMMENTING ANYMORE
 root.configure(bg="#0b0f0c")
 font=("Consolas", 12, "bold")
 title = tk.Label(root, text="APP LAUNCHER", font=("Consolas", 28, "bold"), fg="#39ff88", bg="#0b0f0c")

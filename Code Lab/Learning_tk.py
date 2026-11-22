@@ -1,21 +1,41 @@
-#Imports: tkinter(Which is the standard GUI library for Python applications)
 import tkinter as tk
-#root=tk.Tk() means creating the main application window for the Tkinter GUI
-root = tk.Tk()
-root.title("Learning Tkinter")
-root.geometry("400x300")
-root.configure(bg="black")
+import webbrowser as web
 
-#A label widget displays text on the GUI
-label=tk.Label(root, text="Text", fg="brown", bg="black")
-#The pack() method is used to add the label widget to the GUI and specify its padding
-label.pack(pady=20)
-#A button widget allows the user to interact with the GUI by clicking it
-#The lambda function is used to pass the command to the button without executing it immediately
-#Fg means foreground color
-#Bg means background color
-button=tk.Button(root, text="Button", fg="yellow", bg="black")
+def on_select_lb(event=None):
+    """Open documentation for the currently selected listbox item."""
+    selection = lb.curselection()
+    
+    # If nothing is selected, just highlight the first option
+    if not selection:
+        return
+    
+    index = selection[0]
+    urls = {
+        0: "https://docs.python.org/3/",
+        1: "https://docs.oracle.com/javase/8/docs/",
+        2: "https://en.cppreference.com/w/",
+        3: "https://docs.microsoft.com/en-us/dotnet/csharp/"
+    }
+    
+    url = urls.get(index, None)
+    if url:
+        web.open(url)
+
+# Create the GUI
+root = tk.Tk()
+lb = tk.Listbox(root)
+lb.insert(1, "Python")
+lb.insert(2, "Java")
+lb.insert(3, "C++")
+lb.insert(4, "C#")
+
+label = tk.Label(root, text="Select a language from the list above:", justify='center')
+label.pack(pady=5)
+
+button = tk.Button(root, text="See docs for selected language", command=on_select_lb)
 button.pack(pady=10)
 
-#The mainloop() function starts the Tkinter event loop, which runs the GUI application
+lb.pack()
+button.pack()
+
 root.mainloop()

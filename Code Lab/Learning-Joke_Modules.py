@@ -17,7 +17,7 @@ def xkcd():
     """Opens the classic xkcd antigravity comic."""
     try:
         import antigravity
-        antigravity.fly() if hasattr(antigravity, "fly") else antigravity.geohash(37.7749, -122.4194)
+        antigravity.fly() if hasattr(antigravity, "fly") else antigravity.geohash(37.421542, -122.085589, b'2005-05-26-10458.68')
         print("\nOpening xkcd... Check your browser!")
     except Exception as e:
         print(f"Oops, couldn't run xkcd: {e}")
