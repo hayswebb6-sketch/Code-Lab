@@ -1,5 +1,4 @@
 import os
-
 from flask import Flask, abort, send_from_directory
 
 BASE = os.path.dirname(os.path.abspath(__file__))
